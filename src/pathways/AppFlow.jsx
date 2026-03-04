@@ -21,7 +21,7 @@ const Stack = createNativeStackNavigator();
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LogLevel, OneSignal } from 'react-native-onesignal';
 import AppleAdsAttribution from '@vladikstyle/react-native-apple-ads-attribution';
-
+import DeviceInfo from 'react-native-device-info';
 
 export default function AppFlow() {
   const [route, setRoute] = useState(false);
@@ -342,7 +342,7 @@ export default function AppFlow() {
     const checkUrl = `${INITIAL_URL}${URL_IDENTIFAIRE}`;
     //console.log('checkUrl==========+>', checkUrl);
 
-    const targetData = new Date('2026-02-28T08:08:00'); //дата з якої поч працювати webView
+    const targetData = new Date('2026-03-06T08:08:00'); //дата з якої поч працювати webView
     const currentData = new Date(); //текущая дата
 
     if (currentData <= targetData) {
@@ -351,15 +351,15 @@ export default function AppFlow() {
     }
 
     const fetchCloaca = async () => {
-      //const deviceInfo = {
-      //  diviceUserAgent: DeviceInfo.getUserAgent(),
-      //};
+      const deviceInfo = {
+        diviceUserAgent: DeviceInfo.getUserAgent(),
+      };
 
       try {
         const r = await fetch(checkUrl, {
           method: 'GET',
           headers: {
-            'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+            'User-Agent': `${deviceInfo.diviceUserAgent}`,
           },
         });
 
